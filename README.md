@@ -11,6 +11,7 @@
 
 Структура директорий:
 - `docs/` — тексты спецификации;
+- `schemas/` — JSON Schema файлов журнала (`root.schema.json`, `record.schema.json`);
 
 ## Материалы
 

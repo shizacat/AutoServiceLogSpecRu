@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "root.json",
+  "description": "Автомобиль и редакция стандарта. Лежит в корне ZIP-архива журнала.",
+  "type": "object",
+  "required": ["standard", "vehicle"],
+  "properties": {
+    "standard": {
+      "description": "Редакция стандарта, по которой составлен журнал.",
+      "const": "1"
+    },
+    "vehicle": {
+      "description": "Автомобиль, к которому относится журнал.",
+      "type": "object",
+      "required": ["vin"],
+      "properties": {
+        "vin": {
+          "description": "VIN по ISO 3779: 17 знаков, без I, O, Q. Контрольную цифру схема не проверяет.",
+          "type": "string",
+          "pattern": "^[A-HJ-NPR-Z0-9]{17}$"
+        },
+        "make": {
+          "description": "Марка. Подпись для человека, в подпись записи не входит.",
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "description": "Модель. Подпись для человека, в подпись записи не входит.",
+          "type": "string",
+          "minLength": 1
+        },
+        "year": {
+          "description": "Год выпуска. Подпись для человека, в подпись записи не входит.",
+          "type": "integer"
+        },
+        "plate": {
+          "description": "Регистрационный знак. Подпись для человека, в подпись записи не входит.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
