@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Файл записи",
+  "description": "Один визит. Лежит в каталоге works/ ZIP-архива журнала.",
+  "type": "object",
+  "required": ["standard", "vin", "id", "date", "odometer", "performer", "jobs", "parts"],
+  "properties": {
+    "standard": {
+      "description": "Та же редакция, что в root.json.",
+      "const": "1"
+    },
+    "vin": {
+      "description": "Тот же VIN, что в root.json.",
+      "type": "string",
+      "pattern": "^[A-HJ-NPR-Z0-9]{17}$"
+    },
+    "id": {
+      "description": "Идентификатор записи, уникальный в журнале. Входит в имя файла, поэтому ограничен его алфавитом. Рекомендуется UUID по RFC 9562.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9.-]+$"
+    },
+    "date": {
+      "description": "Календарная дата визита.",
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "time": {
+      "description": "Время суток со смещением от UTC.",
+      "type": "string",
+      "pattern": "^\\d{2}:\\d{2}:\\d{2}[+-]\\d{2}:\\d{2}$"
+    },
+    "odometer": {
+      "description": "Показание одометра.",
+      "type": "object",
+      "required": ["value", "unit"],
+      "properties": {
+        "value": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unit": {
+          "description": "km — километры, mi — мили.",
+          "enum": ["km", "mi"]
+        }
+      }
+    },
+    "performer": {
+      "description": "Исполнитель: владелец или сервис.",
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "description": "owner — владелец, service — сервис.",
+          "enum": ["owner", "service"]
+        },
+        "name": {
+          "description": "Отображаемое имя сервиса. Обязательно для service, у owner не допускается.",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "if": {
+        "properties": { "kind": { "const": "service" } },
+        "required": ["kind"]
+      },
+      "then": {
+        "required": ["name"]
+      },
+      "else": {
+        "properties": { "name": false }
+      }
+    },
+    "corrects": {
+      "description": "id записи, которую эта запись исправляет.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9.-]+$"
+    },
+    "jobs": {
+      "description": "Выполненные работы.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["description"],
+        "properties": {
+          "description": {
+            "description": "Заявление о том, что сделано, а не инструкция.",
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "parts": {
+      "description": "Запчасти и материалы визита. Может быть пустым.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "quantity", "unit", "role"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quantity": {
+            "description": "Количество. Дробное допустимо.",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "unit": {
+            "description": "pcs — штуки, set — комплект, l — литры, ml — миллилитры, kg — килограммы, g — граммы.",
+            "enum": ["pcs", "set", "l", "ml", "kg", "g"]
+          },
+          "role": {
+            "description": "replaced — заменено, installed — установлено там, где не было, consumed — израсходовано без замены узла.",
+            "enum": ["replaced", "installed", "consumed"]
+          },
+          "brand": {
+            "type": "string",
+            "minLength": 1
+          },
+          "partNumber": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

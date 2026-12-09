@@ -15,7 +15,7 @@
       "required": ["vin"],
       "properties": {
         "vin": {
-          "description": "VIN по ISO 3779: 17 знаков, без I, O, Q. Контрольную цифру схема не проверяет.",
+          "description": "VIN по ISO 3779: 17 знаков, без I, O, Q.",
           "type": "string",
           "pattern": "^[A-HJ-NPR-Z0-9]{17}$"
         },
