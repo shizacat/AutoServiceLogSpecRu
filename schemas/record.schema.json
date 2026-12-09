@@ -123,6 +123,44 @@
           "partNumber": {
             "type": "string",
             "minLength": 1
+          },
+          "resource": {
+            "description": "Предел службы детали от даты и пробега визита. Расстояние, срок или оба. Если заданы оба, предел — тот, что наступает раньше.",
+            "type": "object",
+            "properties": {
+              "distance": {
+                "type": "object",
+                "required": ["value", "unit"],
+                "properties": {
+                  "value": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0
+                  },
+                  "unit": {
+                    "description": "km — километры, mi — мили.",
+                    "enum": ["km", "mi"]
+                  }
+                }
+              },
+              "time": {
+                "type": "object",
+                "required": ["value", "unit"],
+                "properties": {
+                  "value": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0
+                  },
+                  "unit": {
+                    "description": "month — календарный месяц от даты визита, day — сутки.",
+                    "enum": ["month", "day"]
+                  }
+                }
+              }
+            },
+            "anyOf": [
+              { "required": ["distance"] },
+              { "required": ["time"] }
+            ]
           }
         }
       }
