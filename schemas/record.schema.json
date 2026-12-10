@@ -4,6 +4,25 @@
   "description": "Один визит. Лежит в каталоге works/ ZIP-архива журнала.",
   "type": "object",
   "required": ["standard", "vin", "id", "date", "odometer", "performer", "jobs", "parts"],
+  "$defs": {
+    "price": {
+      "description": "Названная сумма. amount — десятичная строка, currency — код ISO 4217.",
+      "type": "object",
+      "required": ["amount", "currency"],
+      "properties": {
+        "amount": {
+          "description": "Неотрицательная десятичная строка без экспоненты. Ноль означает бесплатно.",
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        },
+        "currency": {
+          "description": "Буквенный код валюты ISO 4217.",
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      }
+    }
+  },
   "properties": {
     "standard": {
       "description": "Та же редакция, что в root.json.",
@@ -88,6 +107,10 @@
             "description": "Заявление о том, что сделано, а не инструкция.",
             "type": "string",
             "minLength": 1
+          },
+          "price": {
+            "description": "Плата, названная за эту работу.",
+            "$ref": "#/$defs/price"
           }
         }
       }
@@ -161,9 +184,17 @@
               { "required": ["distance"] },
               { "required": ["time"] }
             ]
+          },
+          "price": {
+            "description": "Плата, названная за всю строку запчасти, уже с учётом количества.",
+            "$ref": "#/$defs/price"
           }
         }
       }
+    },
+    "price": {
+      "description": "Итог, названный за визит. Не обязан совпадать с суммой цен строк.",
+      "$ref": "#/$defs/price"
     }
   }
 }
