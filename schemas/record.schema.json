@@ -21,6 +21,23 @@
           "pattern": "^[A-Z]{3}$"
         }
       }
+    },
+    "fileRef": {
+      "description": "Ссылка на файл в каталоге files/ архива.",
+      "type": "object",
+      "required": ["path"],
+      "properties": {
+        "path": {
+          "description": "Путь к файлу внутри архива в каталоге files/.",
+          "type": "string",
+          "pattern": "^files/[A-Za-z0-9.-]+$"
+        },
+        "description": {
+          "description": "Контекстное текстовое описание файла для этой ссылки.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
     }
   },
   "properties": {
@@ -111,6 +128,13 @@
           "price": {
             "description": "Плата, названная за эту работу.",
             "$ref": "#/$defs/price"
+          },
+          "files": {
+            "description": "Ссылки на приложенные файлы этой работы в каталоге files/.",
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/fileRef"
+            }
           }
         }
       }
@@ -188,6 +212,13 @@
           "price": {
             "description": "Плата, названная за всю строку запчасти, уже с учётом количества.",
             "$ref": "#/$defs/price"
+          },
+          "files": {
+            "description": "Ссылки на приложенные файлы этой запчасти в каталоге files/.",
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/fileRef"
+            }
           }
         }
       }
@@ -195,6 +226,13 @@
     "price": {
       "description": "Итог, названный за визит. Не обязан совпадать с суммой цен строк.",
       "$ref": "#/$defs/price"
+    },
+    "files": {
+      "description": "Ссылки на приложенные файлы визита в каталоге files/ (документы, фотографии).",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fileRef"
+      }
     }
   }
 }
